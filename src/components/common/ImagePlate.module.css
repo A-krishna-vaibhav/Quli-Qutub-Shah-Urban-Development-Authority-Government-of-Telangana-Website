@@ -23,13 +23,9 @@
   filter: saturate(0.8) contrast(1.03);
 }
 
-/* 'natural' fit — show the whole artwork uncropped (period plates). */
-.natural {
-  aspect-ratio: auto;
-}
-
+/* 'natural' fit — show the whole artwork uncropped, letterboxed (matted) inside
+   the plate's fixed-ratio frame so a row of plates stays dimensionally uniform. */
 .natural .img {
-  height: auto;
   object-fit: contain;
   object-position: center;
 }

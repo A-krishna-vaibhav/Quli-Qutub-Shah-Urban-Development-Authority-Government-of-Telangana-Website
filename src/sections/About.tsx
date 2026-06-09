@@ -100,6 +100,8 @@ export default function About() {
                 masked={false}
                 framed
                 fit="natural"
+                /* Uniform square mounts → equal dimensions + aligned captions. */
+                ratio="1/1"
               />
             ))}
           </div>

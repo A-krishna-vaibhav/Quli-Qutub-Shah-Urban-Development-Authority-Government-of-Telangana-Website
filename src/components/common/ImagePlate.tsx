@@ -40,7 +40,9 @@ export default function ImagePlate({
     <figure className={clsx(styles.plate, framed && styles.framed, className)}>
       <div
         className={clsx(styles.media, masked && 'arch-clip', natural && styles.natural)}
-        style={natural ? undefined : { aspectRatio: ratio.replace('/', ' / ') }}
+        /* Always size the frame to `ratio` so a row of plates has uniform
+           dimensions; 'natural' just letterboxes (contains) the art inside it. */
+        style={{ aspectRatio: ratio.replace('/', ' / ') }}
       >
         <img className={styles.img} src={src} alt={alt} loading={loading} decoding="async" />
         {/* Warm duotone wash to harmonise mixed source photos. */}

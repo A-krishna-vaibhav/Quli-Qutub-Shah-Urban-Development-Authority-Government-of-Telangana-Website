@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import clsx from 'clsx';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 import { navItems } from '../../data/nav';
 import { useScrollSpy } from '../../lib/useScrollSpy';
 import { scrollToId } from '../../lib/lenis';
 import Jali from '../ornament/Jali';
-import Merlons from '../ornament/Merlons';
 import logo from '../../assets/logo-256.png';
 import styles from './LeftRail.module.css';
 
@@ -109,14 +108,6 @@ export default function LeftRail() {
             );
           })}
         </ul>
-
-        <div className={styles.foot}>
-          <Merlons className={styles.footRule} color="var(--line)" height={10} />
-          <button type="button" className={styles.search} aria-label="Search projects">
-            <Search size={15} />
-            <span>Search</span>
-          </button>
-        </div>
       </nav>
     </>
   );

@@ -119,34 +119,32 @@
   margin-top: clamp(4rem, 10vh, 9rem);
 }
 
+/* Balanced grid: a single horizontal row when space permits, falling to a 2×2
+   grid, then a single column — with equal gaps throughout. */
 .archive {
   margin-top: clamp(2rem, 4vw, 3.5rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: clamp(1.5rem, 3vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
 }
 
+/* Each plate fills its cell so all four share identical dimensions. */
 .plate {
-  flex: 0 1 auto;
-  width: clamp(150px, 20vw, 230px);
+  width: 100%;
 }
 
-/* Asymmetric scatter on wider screens (Design Plan §3.3 — overlap/offset). */
-@media (min-width: 768px) {
-  .plate:nth-child(1) {
-    margin-top: 1.5rem;
+/* Tablet — fold the row into a tidy 2×2. */
+@media (max-width: 900px) {
+  .archive {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .plate:nth-child(2) {
-    margin-top: 4.5rem;
-  }
-  .plate:nth-child(3) {
-    margin-top: 0;
-    width: clamp(220px, 26vw, 320px);
-  }
-  .plate:nth-child(4) {
-    margin-top: 3rem;
-    width: clamp(200px, 24vw, 280px);
+}
+
+/* Small phones — stack one per row so the artwork stays legible. */
+@media (max-width: 520px) {
+  .archive {
+    grid-template-columns: 1fr;
   }
 }
 

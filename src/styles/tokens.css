@@ -9,8 +9,11 @@
   /* --- Official palette --- */
   --sandstone:      #DDCBB7;  /* primary light ground / "paper" */
   --terracotta:     #7B4B36;  /* headings, strong accents, frames */
-  --heritage-green: #264025;  /* DEEP anchor only — dark sections, footer (sparingly) */
-  --olive:          #82896E;  /* muted UI, borders, secondary text, the resting map */
+  /* DEEP anchor for dark sections/footer — warmed from green to a rich walnut
+     espresso so the palette reads all-warm. (Token name kept to avoid churn
+     across the 8 files that reference it; the value carries the change.) */
+  --heritage-green: #34251A;
+  --olive:          #A68A64;  /* muted warm TAN — borders, secondary UI, the resting map (was olive green) */
   --burnt-clay:     #AD6B4B;  /* PRIMARY accent — CTAs, active states, highlighted map zone */
 
   /* --- Derived working tokens --- */
@@ -23,7 +26,7 @@
   --on-dark-soft:   #B9B29C;
 
   /* --- A11y-tuned variants (meet WCAG AA as small text) --- */
-  --olive-deep:     #525845;  /* olive used as small text on light grounds */
+  --olive-deep:     #5C4A33;  /* warm deep TAN as small text on light grounds (AA-safe; was olive green) */
   --clay-deep:      #985733;  /* burnt-clay for filled surfaces + display accents on light */
   --clay-on-dark:   #D29A78;  /* burnt-clay accent text on heritage-green */
 

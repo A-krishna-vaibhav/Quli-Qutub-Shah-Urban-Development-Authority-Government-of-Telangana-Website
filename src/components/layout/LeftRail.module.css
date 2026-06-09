@@ -32,7 +32,6 @@
 /* Lift content above the jali texture. */
 .brand,
 .navList,
-.foot,
 .close {
   position: relative;
   z-index: 1;
@@ -137,34 +136,6 @@
 
 .linkActive::before {
   height: 1.15em;
-}
-
-/* ---- Foot ---- */
-.foot {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.footRule {
-  opacity: 0.8;
-}
-
-.search {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--olive-deep);
-  transition: color var(--dur-hover) var(--ease-out);
-}
-
-.search:hover {
-  color: var(--clay-deep);
 }
 
 /* ---- Mobile drawer chrome (hidden on desktop) ---- */
