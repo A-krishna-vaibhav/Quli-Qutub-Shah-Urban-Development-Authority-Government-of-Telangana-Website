@@ -1,0 +1,343 @@
+.wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--terracotta) 30%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.texture {
+  z-index: 0;
+}
+
+.split {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  /* Top-anchor both columns so the map NEVER shifts vertically when the panel
+     content changes height on hover (otherwise the re-centred map slides under
+     the cursor → infinite hover/flicker loop). */
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* ---- Detail panel (left ~38%) ---- */
+.panel {
+  flex: 0 0 37%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Reserve space so swapping monuments doesn't reflow the section below. */
+  min-height: clamp(24rem, 34vw, 30rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.eyebrowRule {
+  width: 2rem;
+  height: 1px;
+  background-color: var(--burnt-clay);
+}
+
+.overview,
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: fadeUp 0.45s var(--ease-out);
+}
+
+.overviewTitle {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--terracotta);
+}
+
+.overviewText {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.prompt {
+  margin-top: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--terracotta);
+}
+
+/* ---- Active monument detail ---- */
+/* Fixed 4/3 frame; the grid fills it absolutely so a portrait image can't push
+   the collage to its intrinsic height (which broke the panel/map layout). */
+.collageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 8px;
+}
+
+/* Definite rows on every layout so the collage keeps its 4/3 aspect-ratio
+   instead of growing to a portrait image's intrinsic height. */
+.count1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.count2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+.count3,
+.count4 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.count3 .shot:first-child {
+  grid-column: 1 / -1;
+}
+
+.shot {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  filter: saturate(0.94) contrast(1.02);
+}
+
+.placeholder {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paper-2);
+  border: 1px dashed color-mix(in srgb, var(--terracotta) 35%, transparent);
+  color: var(--olive);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.name {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  line-height: 1.08;
+  color: var(--terracotta);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.place {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive-deep);
+}
+
+.blurb {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.view {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  transition: gap var(--dur-hover) var(--ease-out);
+}
+
+.view:hover {
+  gap: 0.85em;
+  color: var(--clay-deep);
+}
+
+/* ---- Map (right ~62%) ---- */
+.mapWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.land {
+  fill: var(--paper-2);
+}
+
+.zone {
+  fill: var(--olive);
+  stroke: color-mix(in srgb, var(--terracotta) 82%, transparent);
+  stroke-width: 1.6;
+  cursor: pointer;
+  transition: fill var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+
+/* Earth-tone patchwork (olive / sandstone family, §6) so the districts read. */
+.tint0 {
+  fill: var(--olive);
+}
+.tint1 {
+  fill: color-mix(in srgb, var(--olive) 76%, var(--paper));
+}
+.tint2 {
+  fill: color-mix(in srgb, var(--olive) 52%, var(--sandstone));
+}
+.tint3 {
+  fill: color-mix(in srgb, var(--sandstone) 72%, var(--olive));
+}
+
+.zoneDim {
+  opacity: 0.45;
+}
+
+/* Focus is shown by the active highlight (burnt-clay + lapis); no box outline. */
+.zone:focus {
+  outline: none;
+}
+.zone:focus-visible {
+  outline: none;
+}
+
+.zoneActive {
+  fill: var(--burnt-clay);
+  stroke: var(--lapis);
+  stroke-width: 2.4;
+  pointer-events: none;
+  transform-box: view-box;
+  transform: scale(1.03);
+  filter: drop-shadow(0 6px 14px rgba(46, 32, 23, 0.35));
+  animation: zoneIn 0.4s var(--ease-out);
+}
+
+.river {
+  fill: none;
+  stroke: var(--lapis);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+
+.coast {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.marker {
+  fill: color-mix(in srgb, var(--terracotta) 85%, var(--ink));
+  transition: fill var(--dur-hover) var(--ease-out);
+}
+
+.markerActive {
+  fill: var(--lapis);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--ink);
+  /* Paper halo so labels read over any zone colour. */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: fill var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
+}
+
+.labelActive {
+  fill: var(--terracotta);
+}
+
+.labelDim {
+  opacity: 0.5;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoneIn {
+  from {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+/* ---- Stacked on tablet/mobile (map on top, panel below) ---- */
+@media (max-width: 900px) {
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mapWrap {
+    order: -1;
+  }
+  .panel {
+    flex: none;
+    min-height: 0;
+  }
+}

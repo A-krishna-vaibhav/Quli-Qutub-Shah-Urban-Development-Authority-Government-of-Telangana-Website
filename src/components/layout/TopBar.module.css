@@ -1,0 +1,67 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  /* Guard: never let the banner text widen the page (kills horizontal scroll). */
+  overflow: hidden;
+  background-color: var(--heritage-green);
+  color: var(--on-dark);
+  border-bottom: 1px solid color-mix(in srgb, var(--lapis) 55%, transparent);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.gov {
+  color: var(--on-dark-soft);
+}
+
+.auth {
+  color: var(--on-dark);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sep {
+  flex: none;
+  width: 1px;
+  height: 0.9em;
+  background-color: color-mix(in srgb, var(--on-dark) 40%, transparent);
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    /* Left-align so the authority name ellipsises cleanly instead of clipping. */
+    justify-content: flex-start;
+  }
+  .inner {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    gap: 0.6em;
+  }
+  /* Keep the strip honest on tiny screens — lead with the authority. */
+  .gov {
+    display: none;
+  }
+  .sep {
+    display: none;
+  }
+}

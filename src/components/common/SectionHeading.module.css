@@ -1,0 +1,49 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 24ch;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+  max-width: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85em;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.eyebrowRule {
+  width: 2rem;
+  height: 1px;
+  background-color: var(--burnt-clay);
+}
+
+.center .eyebrow {
+  justify-content: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--terracotta);
+}
+
+/* The emphasis word, passed as <em> by callers. */
+.title :global(em) {
+  font-style: italic;
+  color: var(--clay-deep);
+}

@@ -1,0 +1,78 @@
+/* ============================================================================
+   QQSUDA — Design tokens (Design Plan §3.1–§3.6)
+   The palette IS the material palette of the conservation work: sandstone,
+   lime-plaster, terracotta, burnt clay, aged olive — with lapis/indigo as the
+   single cool "jewel" accent. Warm ground, one disciplined accent thread.
+   ========================================================================== */
+
+:root {
+  /* --- Official palette --- */
+  --sandstone:      #DDCBB7;  /* primary light ground / "paper" */
+  --terracotta:     #7B4B36;  /* headings, strong accents, frames */
+  --heritage-green: #264025;  /* DEEP anchor only — dark sections, footer (sparingly) */
+  --olive:          #82896E;  /* muted UI, borders, secondary text, the resting map */
+  --burnt-clay:     #AD6B4B;  /* PRIMARY accent — CTAs, active states, highlighted map zone */
+
+  /* --- Derived working tokens --- */
+  --paper:          #F4ECE0;  /* lifted warm paper for surfaces/cards above sandstone */
+  --paper-2:        #EFE4D5;
+  --ink:            #2E2017;  /* body text on light (warm espresso — for AA contrast) */
+  --ink-soft:       #5A4636;  /* secondary text on light */
+  --lapis:          #21406B;  /* JEWEL accent (from the seal + jali) — rare, deliberate */
+  --on-dark:        #EDE3D4;  /* text on heritage-green sections */
+  --on-dark-soft:   #B9B29C;
+
+  /* --- A11y-tuned variants (meet WCAG AA as small text) --- */
+  --olive-deep:     #525845;  /* olive used as small text on light grounds */
+  --clay-deep:      #985733;  /* burnt-clay for filled surfaces + display accents on light */
+  --clay-on-dark:   #D29A78;  /* burnt-clay accent text on heritage-green */
+
+  /* --- Functional --- */
+  --line:           rgba(123, 75, 54, 0.18);          /* hairlines */
+  --shadow:         24px 40px 80px -32px rgba(46, 32, 23, 0.35);
+
+  /* --- Typography (Design Plan §3.2) --- */
+  --font-display:   'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:      'Archivo', system-ui, sans-serif;
+
+  /* Fluid type scale */
+  --fs-hero:        clamp(3.5rem, 7vw, 7rem);
+  --fs-h2:          clamp(2.25rem, 4vw, 3.75rem);
+  --fs-h3:          clamp(1.5rem, 2vw, 2rem);
+  --fs-lead:        clamp(1.25rem, 1.6vw, 1.5rem);
+  --fs-body:        1.0625rem;
+  --fs-caption:     0.875rem;
+  --fs-eyebrow:     0.8125rem;
+
+  --tracking-eyebrow: 0.18em;
+
+  /* --- Spacing scale (8px base, Design Plan §3.3) --- */
+  --space-1:   0.25rem;   /*  4px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-24:  6rem;      /* 96px */
+  --space-32:  8rem;      /* 128px */
+  --space-48:  12rem;     /* 192px */
+
+  /* Layout */
+  --section-rhythm: clamp(6rem, 12vh, 12rem);   /* top/bottom section padding */
+  --content-max:    1280px;
+  --rail-width:     clamp(180px, 16vw, 240px);
+  --topbar-h:       38px;                        /* slim government utility strip */
+  --radius:         3px;                         /* keep mostly square/architectural */
+
+  /* Stacking order */
+  --z-rail:    40;
+  --z-burger:  45;
+  --z-topbar:  50;
+
+  /* --- Motion (Design Plan §3.6) --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);    /* "expo-out" feel */
+  --dur-reveal: 0.8s;
+  --dur-hover:  0.3s;
+}

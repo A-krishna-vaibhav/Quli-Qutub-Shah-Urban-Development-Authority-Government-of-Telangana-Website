@@ -1,0 +1,96 @@
+.heritage {
+  position: relative;
+  background-color: var(--sandstone);
+  padding-block: var(--section-rhythm);
+  padding-inline: clamp(1.5rem, 6vw, 6rem);
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* Asymmetric header — title left, intro offset right. */
+.head {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85em;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.eyebrowRule {
+  width: 2.4rem;
+  height: 1px;
+  background-color: var(--burnt-clay);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  color: var(--terracotta);
+}
+
+.title em {
+  font-style: italic;
+  color: var(--clay-deep);
+}
+
+.intro {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+.mapHolder {
+  margin-top: var(--space-4);
+}
+
+.browse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  transition: gap var(--dur-hover) var(--ease-out);
+}
+
+.browse:hover {
+  gap: 0.95em;
+  color: var(--clay-deep);
+}
+
+@media (max-width: 760px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+}

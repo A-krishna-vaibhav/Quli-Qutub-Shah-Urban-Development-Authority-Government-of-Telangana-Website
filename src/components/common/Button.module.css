@@ -1,0 +1,78 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.95em 1.7em;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    transform var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.icon {
+  display: inline-flex;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.btn:hover .icon {
+  transform: translateX(3px);
+}
+
+/* ---- Filled: burnt-clay workhorse (clay-deep meets AA with paper text) ---- */
+.filled {
+  background-color: var(--clay-deep);
+  color: var(--paper);
+}
+
+.filled:hover {
+  background-color: color-mix(in srgb, var(--clay-deep) 88%, #000);
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--clay-deep) 70%, transparent);
+}
+
+/* ---- Outline ---- */
+.outline {
+  background-color: transparent;
+  color: var(--terracotta);
+  border-color: color-mix(in srgb, var(--terracotta) 45%, transparent);
+}
+
+.outline:hover {
+  background-color: var(--clay-deep);
+  border-color: var(--clay-deep);
+  color: var(--paper);
+}
+
+/* ---- On-dark tone (over the hero photo / dark sections) ---- */
+.onDark.filled {
+  color: var(--paper);
+}
+
+.onDark.outline {
+  color: var(--on-dark);
+  border-color: color-mix(in srgb, var(--on-dark) 55%, transparent);
+}
+
+.onDark.outline:hover {
+  background-color: var(--on-dark);
+  border-color: var(--on-dark);
+  color: var(--ink);
+}

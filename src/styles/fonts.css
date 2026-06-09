@@ -1,0 +1,10 @@
+/* ============================================================================
+   QQSUDA — Fonts (Design Plan §3.2)
+   Two-family system. DO NOT substitute Inter/Roboto/Arial/system fonts.
+   - Display: Fraunces (variable serif, optical sizing) — hero + section titles.
+   - Body/UI: Archivo (variable grotesque) — paragraphs, labels, nav, captions.
+
+   The Google Fonts stylesheet is loaded via <link rel="preconnect"> + <link
+   rel="stylesheet"> in index.html (faster than @import, and avoids the bundler
+   resolving an external @import at build time). Font-family vars live in tokens.css.
+   ========================================================================== */

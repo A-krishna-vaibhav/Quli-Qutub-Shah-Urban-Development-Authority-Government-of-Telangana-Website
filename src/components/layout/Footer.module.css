@@ -1,0 +1,157 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--heritage-green);
+  color: var(--on-dark);
+  padding-block: clamp(4rem, 8vh, 7rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-inline: clamp(1.5rem, 6vw, 6rem);
+}
+
+.merlons {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(22px, 3vw, 38px);
+  z-index: 1;
+}
+
+.merlonsFill {
+  fill: var(--paper);
+}
+
+.texture {
+  z-index: 0;
+}
+
+.grain {
+  z-index: 1;
+  opacity: 0.26;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.3fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 18%, transparent);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.logo {
+  width: 52px;
+  height: auto;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: var(--on-dark);
+}
+
+.tagline {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--on-dark-soft);
+  max-width: 34ch;
+}
+
+.colHead {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay-on-dark);
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.link {
+  font-size: 0.95rem;
+  color: var(--on-dark-soft);
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--on-dark);
+}
+
+/* Light focus ring against the dark footer (meets non-text contrast). */
+.link:focus-visible {
+  outline: 2px solid var(--on-dark);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.address {
+  font-style: normal;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--on-dark-soft);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--on-dark-soft);
+}
+
+.credit {
+  opacity: 0.7;
+}
+
+/* Clear the fixed left rail (mirrors .app-main) so the brand column sits in its
+   own column instead of being hidden/bleeding beneath the rail. */
+@media (min-width: 1024px) {
+  .footer {
+    margin-left: var(--rail-width);
+  }
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

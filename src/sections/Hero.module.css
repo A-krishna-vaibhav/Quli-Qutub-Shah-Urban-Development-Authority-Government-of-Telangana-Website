@@ -1,0 +1,251 @@
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--topbar-h));
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--heritage-green);
+}
+
+/* ---- Parallax photo layer (oversized for travel room) ---- */
+.bg {
+  position: absolute;
+  top: -14%;
+  left: 0;
+  width: 100%;
+  height: 128%;
+  z-index: 0;
+}
+
+.bgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  filter: saturate(0.9) contrast(1.04);
+}
+
+/* Warm terracotta grade (multiply) to harmonise the photo. */
+.warm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--terracotta) 24%, transparent);
+  mix-blend-mode: multiply;
+}
+
+/* Legibility scrim (Design Plan §5.1): a left-anchored gradient behind the whole
+   text block (transparent → ~35% --ink) plus a bottom darken for the CTAs. */
+.grade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ink) 82%, transparent) 0%,
+      color-mix(in srgb, var(--ink) 60%, transparent) 36%,
+      color-mix(in srgb, var(--ink) 30%, transparent) 58%,
+      transparent 78%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(28, 19, 12, 0.82) 0%,
+      rgba(28, 19, 12, 0.54) 28%,
+      rgba(28, 19, 12, 0.22) 50%,
+      transparent 72%
+    );
+}
+
+/* Film grain for atmosphere over the low-res plate. */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ---- Scalloped arch lower edge ---- */
+.scallop {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(46px, 6vw, 78px);
+  z-index: 3;
+  display: block;
+}
+
+/* Masks the hero photo into the dark StatBand below (Design Plan §5.1). */
+.scallopFill {
+  fill: var(--heritage-green);
+}
+
+.scallopLine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--burnt-clay) 55%, transparent);
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- Content ---- */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(2rem, 6vw, 6rem);
+  padding-bottom: clamp(5rem, 11vw, 9rem);
+}
+
+.inner {
+  max-width: min(60rem, 100%);
+  /* Allow the flex item to shrink below content size so long lines wrap
+     instead of overflowing the viewport (and being clipped by the masks). */
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85em;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--sandstone);
+  text-shadow: 0 1px 12px rgba(28, 19, 12, 0.45);
+}
+
+.eyebrowRule {
+  width: 2.4rem;
+  height: 1px;
+  background-color: var(--burnt-clay);
+}
+
+.headline {
+  margin-top: var(--space-6);
+  font-family: var(--font-display);
+  /* Lower floor than the base token so the longest words fit narrow screens. */
+  font-size: clamp(2.85rem, 7.2vw, 7rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  color: var(--on-dark);
+  text-shadow: 0 2px 26px rgba(28, 19, 12, 0.4);
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  /* Give descenders room without changing layout. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.accent {
+  /* Solid gilded gold — holds over the photo (the translucent-looking burnt-clay
+     washed out against the golden-hour sky). */
+  color: #e6b24a;
+  font-style: italic;
+}
+
+.sub {
+  margin-top: var(--space-6);
+  max-width: min(44ch, 100%);
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--on-dark);
+  text-shadow: 0 1px 16px rgba(28, 19, 12, 0.5);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+/* ---- Scroll cue (nod to Nordiska) ---- */
+.scrollCue {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  bottom: clamp(5rem, 10vw, 8rem);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--on-dark-soft);
+}
+
+.scrollLabel {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.scrollTrack {
+  position: relative;
+  width: 1px;
+  height: 52px;
+  background-color: color-mix(in srgb, var(--on-dark) 35%, transparent);
+  overflow: hidden;
+}
+
+.scrollDot {
+  position: absolute;
+  top: 0;
+  left: -1.5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--burnt-clay);
+  animation: scrollDrop 2.1s var(--ease-out) infinite;
+}
+
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(52px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .scrollCue {
+    display: none;
+  }
+  .content {
+    align-items: flex-end;
+    padding-bottom: clamp(6rem, 18vw, 8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollDot {
+    animation: none;
+  }
+}

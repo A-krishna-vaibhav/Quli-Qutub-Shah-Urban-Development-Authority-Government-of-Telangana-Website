@@ -1,0 +1,208 @@
+.about {
+  position: relative;
+  background-color: var(--sandstone);
+  padding-block: var(--section-rhythm);
+  padding-inline: clamp(1.5rem, 6vw, 6rem);
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* Shared eyebrow (Archivo, tracked, burnt-clay). */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85em;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.eyebrowRule {
+  width: 2.4rem;
+  height: 1px;
+  background-color: var(--burnt-clay);
+}
+
+/* ---- Mission: asymmetric two-column ---- */
+.intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: start;
+}
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.mission {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  color: var(--terracotta);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.mission em {
+  font-style: italic;
+  color: var(--clay-deep);
+}
+
+.support {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  /* Asymmetric drop — the supporting column starts lower. Tuned so that, with the
+     pull-quote, the column bottom lands level with the mission column. */
+  margin-top: clamp(0.5rem, 2.4vw, 1.75rem);
+  color: var(--ink-soft);
+}
+
+.support p {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  max-width: 42ch;
+}
+
+/* ---- Mission pull-quote — fills + aligns the support column ---- */
+.pullquote {
+  margin: var(--space-2) 0 0;
+  padding-left: clamp(1rem, 1.6vw, 1.5rem);
+  border-left: 2px solid var(--burnt-clay);
+}
+
+.pullquoteText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--terracotta);
+  text-wrap: balance;
+}
+
+.pullquoteCaption {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--clay-deep);
+}
+
+.pullquoteRule {
+  width: 1.8rem;
+  height: 1px;
+  flex: none;
+  background-color: var(--burnt-clay);
+}
+
+/* ---- History strip ---- */
+.history {
+  margin-top: clamp(4rem, 10vh, 9rem);
+}
+
+.archive {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.plate {
+  flex: 0 1 auto;
+  width: clamp(150px, 20vw, 230px);
+}
+
+/* Asymmetric scatter on wider screens (Design Plan §3.3 — overlap/offset). */
+@media (min-width: 768px) {
+  .plate:nth-child(1) {
+    margin-top: 1.5rem;
+  }
+  .plate:nth-child(2) {
+    margin-top: 4.5rem;
+  }
+  .plate:nth-child(3) {
+    margin-top: 0;
+    width: clamp(220px, 26vw, 320px);
+  }
+  .plate:nth-child(4) {
+    margin-top: 3rem;
+    width: clamp(200px, 24vw, 280px);
+  }
+}
+
+/* ---- Partners — hairline-ruled emblem wall ---- */
+.partners {
+  margin-top: clamp(3rem, 7vh, 5.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.partnersIntro {
+  margin-top: var(--space-4);
+  max-width: 56ch;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.partnerList {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.1rem);
+  list-style: none;
+}
+
+/* Each cell is a placeholder sized for a real emblem logo (drop an <img> in
+   place of .partnerName when supplied). */
+.partner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(68px, 7vw, 88px);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--paper) 50%, transparent);
+}
+
+.partnerName {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.3;
+}
+
+@media (max-width: 720px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .support {
+    margin-top: 0;
+  }
+}

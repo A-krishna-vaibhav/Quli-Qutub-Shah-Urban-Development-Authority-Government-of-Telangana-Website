@@ -1,0 +1,20 @@
+.counter {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  /* Tabular figures so the count-up doesn't jitter the width. */
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.num {
+  font-size: inherit;
+}
+
+/* Sits on the heritage-green StatBand — clay-on-dark meets AA there. */
+.affix {
+  color: var(--clay-on-dark);
+  font-size: 0.44em;
+  letter-spacing: 0;
+}
