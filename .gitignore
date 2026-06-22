@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Env & secrets (the web config is public, but .env may hold admin/seed values)
+.env
+.env.*
+!.env.example
+# Firebase service-account keys — never commit
+serviceAccountKey.json
+*service-account*.json
+*serviceAccount*.json
+.firebase/
+
 # TypeScript incremental build cache
 *.tsbuildinfo
 

@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react';
 import { ArrowRight, Map as MapIcon } from 'lucide-react';
 
 import Button from '../components/common/Button';
+import { useSiteContent } from '../content';
 import { gsap } from '../lib/gsap';
 import { scrollToId } from '../lib/lenis';
 import { prefersReducedMotion } from '../lib/motion';
@@ -31,6 +32,7 @@ const SCALLOP_FILL = `M0,80 L0,${SPRING_Y}${scallopEdge()} L1440,80 Z`;
 const SCALLOP_LINE = `M0,${SPRING_Y}${scallopEdge()}`;
 
 export default function Hero() {
+  const { hero } = useSiteContent();
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -60,11 +62,7 @@ export default function Hero() {
   return (
     <section id="home" className={styles.hero} ref={root} aria-label="Home">
       <div className={styles.bg}>
-        <img
-          className={styles.bgImg}
-          src={heroImg}
-          alt="The Qutb Shahi tombs of Hyderabad at golden hour."
-        />
+        <img className={styles.bgImg} src={heroImg} alt={hero.imageAlt} />
       </div>
       <div className={styles.warm} aria-hidden="true" />
       <div className={styles.grade} aria-hidden="true" />
@@ -84,46 +82,44 @@ export default function Hero() {
         <div className={styles.inner}>
           <span className={styles.eyebrow} data-fade>
             <span className={styles.eyebrowRule} aria-hidden="true" />
-            Government of Telangana
+            {hero.eyebrow}
           </span>
 
           <h1 className={styles.headline}>
-            <span className={styles.line}>
-              <span className={styles.lineInner}>Preserving</span>
-            </span>
-            <span className={styles.line}>
-              <span className={styles.lineInner}>Hyderabad&rsquo;s</span>
-            </span>
+            {hero.headlineLines.map((text) => (
+              <span className={styles.line} key={text}>
+                <span className={styles.lineInner}>{text}</span>
+              </span>
+            ))}
             <span className={styles.line}>
               <span className={`${styles.lineInner} ${styles.accent}`}>
-                Timeless Heritage
+                {hero.headlineAccent}
               </span>
             </span>
           </h1>
 
           <p className={styles.sub} data-fade>
-            Safeguarding four centuries of Deccan history while shaping a vibrant
-            urban future for the city of Hyderabad.
+            {hero.subhead}
           </p>
 
           <div className={styles.ctas} data-fade>
             <Button
-              href="#projects"
-              onClick={go('projects')}
+              href={`#${hero.primaryCta.target}`}
+              onClick={go(hero.primaryCta.target)}
               variant="filled"
               tone="on-dark"
               icon={<ArrowRight size={16} />}
             >
-              Explore Projects
+              {hero.primaryCta.label}
             </Button>
             <Button
-              href="#heritage"
-              onClick={go('heritage')}
+              href={`#${hero.secondaryCta.target}`}
+              onClick={go(hero.secondaryCta.target)}
               variant="outline"
               tone="on-dark"
               icon={<MapIcon size={16} />}
             >
-              Discover the Heritage Map
+              {hero.secondaryCta.label}
             </Button>
           </div>
         </div>

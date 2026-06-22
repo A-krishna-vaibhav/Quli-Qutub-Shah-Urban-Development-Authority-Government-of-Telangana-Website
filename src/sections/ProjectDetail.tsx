@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 
-import type { Project } from '../data/projects';
+import type { Project } from '../content';
 import Tag from '../components/common/Tag';
 import { getLenis, scrollToId } from '../lib/lenis';
 import styles from './ProjectDetail.module.css';
@@ -77,7 +77,7 @@ export default function ProjectDetail({
     }
   };
 
-  const hasBeforeAfter = Boolean(project.before && project.after);
+  const hasBeforeAfter = Boolean(project.beforeImage && project.afterImage);
   const titleId = `pd-${project.id}`;
 
   return (
@@ -96,7 +96,7 @@ export default function ProjectDetail({
 
         <div className={styles.media}>
           {hasBeforeAfter ? (
-            <BeforeAfter before={project.before!} after={project.after!} name={project.name} />
+            <BeforeAfter before={project.beforeImage!} after={project.afterImage!} name={project.name} />
           ) : project.images.length > 0 ? (
             <div className={styles.gallery} data-count={Math.min(project.images.length, 3)}>
               {project.images.slice(0, 3).map((src, i) => (

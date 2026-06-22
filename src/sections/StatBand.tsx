@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 
-import { stats } from '../data/stats';
 import StatCounter from '../components/common/StatCounter';
 import Jali from '../components/ornament/Jali';
+import { useSiteContent } from '../content';
 import { useReveal } from '../lib/useReveal';
 import styles from './StatBand.module.css';
 
@@ -34,6 +34,7 @@ const MERLON_PATH = merlonEdge();
  * a merlon border + low-opacity lapis jali, 4 oversized count-up stats.
  */
 export default function StatBand() {
+  const { stats } = useSiteContent();
   const root = useRef<HTMLElement>(null);
   useReveal(root, { start: 'top 80%', stagger: 0.1 });
 
@@ -45,11 +46,11 @@ export default function StatBand() {
       <div className={styles.inner}>
         <span className={styles.eyebrow} data-reveal>
           <span className={styles.eyebrowRule} aria-hidden="true" />
-          By the Numbers
+          {stats.eyebrow}
         </span>
 
         <ul className={styles.grid}>
-          {stats.map((stat) => (
+          {stats.items.map((stat) => (
             <li className={styles.item} data-reveal key={stat.label}>
               <span className={styles.tick} aria-hidden="true" />
               <span className={styles.value}>

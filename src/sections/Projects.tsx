@@ -3,11 +3,12 @@ import type { ReactNode } from 'react';
 import clsx from 'clsx';
 
 import {
-  PROJECT_STATUSES,
-  PROJECT_TYPES,
-  projects,
-} from '../data/projects';
-import type { Project, ProjectType, Status } from '../data/projects';
+  projectStatuses,
+  projectTypes,
+  useProjects,
+  useSiteContent,
+} from '../content';
+import type { Project, ProjectType, Status } from '../content';
 import ImagePlate from '../components/common/ImagePlate';
 import Tag from '../components/common/Tag';
 import SectionHeading from '../components/common/SectionHeading';
@@ -55,6 +56,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 }
 
 export default function Projects() {
+  const allProjects = useProjects();
+  const copy = useSiteContent().projects;
   const root = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
   useReveal(root, { start: 'top 75%', stagger: 0.08 });
@@ -63,12 +66,15 @@ export default function Projects() {
   const [type, setType] = useState<TypeFilter>('All');
   const [open, setOpen] = useState<Project | null>(null);
 
+  const statuses = useMemo(() => projectStatuses(allProjects), [allProjects]);
+  const types = useMemo(() => projectTypes(allProjects), [allProjects]);
+
   const filtered = useMemo(
     () =>
-      projects.filter(
+      allProjects.filter(
         (p) => (status === 'All' || p.status === status) && (type === 'All' || p.type === type),
       ),
-    [status, type],
+    [allProjects, status, type],
   );
 
   const filterKey = `${status}|${type}`;
@@ -103,18 +109,18 @@ export default function Projects() {
         <header className={styles.head}>
           <div data-reveal>
             <SectionHeading
-              eyebrow="Projects"
+              eyebrow={copy.eyebrow}
               title={
                 <>
-                  Conservation, <em>monument by monument</em>.
+                  {copy.title.pre}
+                  <em>{copy.title.em}</em>
+                  {copy.title.post}
                 </>
               }
             />
           </div>
           <p className={styles.intro} data-reveal>
-            A growing portfolio of completed, ongoing and proposed works across the
-            Qutb Shahi and Asaf Jahi city. Filter by status or type, and open any
-            project for detail.
+            {copy.intro}
           </p>
         </header>
 
@@ -124,7 +130,7 @@ export default function Projects() {
             <Chip active={status === 'All'} onClick={() => setStatus('All')}>
               All
             </Chip>
-            {PROJECT_STATUSES.map((s) => (
+            {statuses.map((s) => (
               <Chip key={s} active={status === s} onClick={() => setStatus(s)}>
                 {s}
               </Chip>
@@ -135,7 +141,7 @@ export default function Projects() {
             <Chip active={type === 'All'} onClick={() => setType('All')}>
               All
             </Chip>
-            {PROJECT_TYPES.map((t) => (
+            {types.map((t) => (
               <Chip key={t} active={type === t} onClick={() => setType(t)}>
                 {t}
               </Chip>
@@ -148,7 +154,7 @@ export default function Projects() {
             <ProjectCard key={p.id} project={p} onOpen={() => setOpen(p)} />
           ))}
         </ul>
-        {filtered.length === 0 && <p className={styles.empty}>No projects match those filters.</p>}
+        {filtered.length === 0 && <p className={styles.empty}>{copy.emptyLabel}</p>}
       </div>
 
       {open && <ProjectDetail project={open} onClose={() => setOpen(null)} />}

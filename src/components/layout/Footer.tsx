@@ -1,6 +1,9 @@
+import { Fragment } from 'react';
 import type { MouseEvent } from 'react';
+import { KeyRound } from 'lucide-react';
 
 import { navItems } from '../../data/nav';
+import { useSiteContent } from '../../content';
 import { scrollToId } from '../../lib/lenis';
 import Jali from '../ornament/Jali';
 import logo from '../../assets/logo-256.png';
@@ -27,13 +30,8 @@ function merlonTop(): string {
 }
 const MERLON_PATH = merlonTop();
 
-const departments = [
-  { label: 'GHMC', href: 'https://www.ghmc.gov.in' },
-  { label: 'HMDA', href: 'https://www.hmda.gov.in' },
-  { label: 'MA&UD', href: '#' },
-];
-
 export default function Footer() {
+  const { footer, contact } = useSiteContent();
   const go = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     scrollToId(id);
@@ -57,10 +55,7 @@ export default function Footer() {
           <div className={styles.brand}>
             <img className={styles.logo} src={logo} alt="" loading="lazy" decoding="async" />
             <span className={styles.wordmark}>QQSUDA</span>
-            <p className={styles.tagline}>
-              Quli Qutub Shah Urban Development Authority — preserving Hyderabad’s
-              timeless heritage.
-            </p>
+            <p className={styles.tagline}>{footer.tagline}</p>
           </div>
 
           <nav className={styles.col} aria-label="Site map">
@@ -79,18 +74,19 @@ export default function Footer() {
           <div className={styles.col}>
             <h4 className={styles.colHead}>Office</h4>
             <address className={styles.address}>
-              Heritage &amp; Urban Renewal Team, NIUM
-              <br />
-              MA&amp;UD Campus, AC Guards, Masab Tank
-              <br />
-              Hyderabad – 500004
+              {footer.officeLines.map((line, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
             </address>
           </div>
 
           <div className={styles.col}>
             <h4 className={styles.colHead}>Departments</h4>
             <ul className={styles.list}>
-              {departments.map((d) => {
+              {contact.departments.map((d) => {
                 const ext = d.href !== '#';
                 return (
                   <li key={d.label}>
@@ -112,8 +108,21 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} Government of Telangana — QQSUDA</span>
-          <span className={styles.credit}>A first web presence for the Authority.</span>
+          <div className={styles.bottomLeft}>
+            <span>© {new Date().getFullYear()} {footer.copyrightHolder}</span>
+            {/* Discreet staff entry point → /admin (full navigation loads the
+                admin SPA; a valid session lands on the dashboard, otherwise the
+                login page — handled by the admin route guard). */}
+            <a
+              className={styles.staffLink}
+              href="/admin"
+              aria-label="Staff login — content administration"
+            >
+              <KeyRound className={styles.staffIcon} size={14} aria-hidden="true" />
+              <span>Staff Login</span>
+            </a>
+          </div>
+          <span className={styles.credit}>{footer.credit}</span>
         </div>
       </div>
     </footer>

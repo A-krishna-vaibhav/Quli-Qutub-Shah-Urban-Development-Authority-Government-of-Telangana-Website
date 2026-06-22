@@ -1,11 +1,11 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import clsx from 'clsx';
 import { ArrowRight } from 'lucide-react';
 
-import { monumentById } from '../data/monuments';
-import type { Monument } from '../data/monuments';
 import { MUSI, SILHOUETTE, VIEWBOX, zones } from './mapData';
+import { projectsByZone, useProjects, useSiteContent } from '../content';
+import type { Project } from '../content';
 import Tag from '../components/common/Tag';
 import Dome from '../components/ornament/Dome';
 import Jali from '../components/ornament/Jali';
@@ -53,17 +53,17 @@ function Collage({ images, name }: { images: string[]; name: string }) {
   );
 }
 
-function Detail({ monument }: { monument: Monument }) {
+function Detail({ project }: { project: Project }) {
   return (
-    <div className={styles.detail} key={monument.id}>
-      <Collage images={monument.images} name={monument.name} />
-      <h3 className={styles.name}>{monument.name}</h3>
+    <div className={styles.detail} key={project.id}>
+      <Collage images={project.images} name={project.name} />
+      <h3 className={styles.name}>{project.name}</h3>
       <div className={styles.meta}>
-        <span className={styles.place}>{monument.neighbourhood}</span>
-        <Tag status={monument.status} />
+        <span className={styles.place}>{project.neighbourhood}</span>
+        <Tag status={project.status} />
       </div>
-      <p className={styles.blurb}>{monument.blurb}</p>
-      <button type="button" className={styles.view} onClick={() => viewProject(monument.id)}>
+      <p className={styles.blurb}>{project.blurb}</p>
+      <button type="button" className={styles.view} onClick={() => viewProject(project.id)}>
         View project
         <ArrowRight size={16} />
       </button>
@@ -72,11 +72,15 @@ function Detail({ monument }: { monument: Monument }) {
 }
 
 export default function HeritageMap() {
+  const projects = useProjects();
+  const { heritage } = useSiteContent();
+  const byZone = useMemo(() => projectsByZone(projects), [projects]);
+
   const [activeId, setActiveId] = useState<string | null>(null);
   const zoneRefs = useRef<(SVGPathElement | null)[]>([]);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const active = activeId ? monumentById.get(activeId) ?? null : null;
+  const active = activeId ? byZone.get(activeId) ?? null : null;
   const activeZone = activeId ? zones.find((z) => z.id === activeId) : undefined;
 
   const select = useCallback((id: string) => {
@@ -108,19 +112,16 @@ export default function HeritageMap() {
         {/* ---- Detail panel ---- */}
         <div className={styles.panel} ref={panelRef} aria-live="polite">
           {active ? (
-            <Detail monument={active} />
+            <Detail project={active} />
           ) : (
             <div className={styles.overview} key="overview">
               <span className={styles.eyebrow}>
                 <span className={styles.eyebrowRule} aria-hidden="true" />
-                The Heritage Map
+                {heritage.mapEyebrow}
               </span>
-              <h3 className={styles.overviewTitle}>Ten landmarks, one living city.</h3>
-              <p className={styles.overviewText}>
-                From the Golconda heights to the banks of the Musi, ten Qutb Shahi and
-                Asaf Jahi landmarks trace four and a half centuries of Hyderabad.
-              </p>
-              <p className={styles.prompt}>Select a district to explore its monument.</p>
+              <h3 className={styles.overviewTitle}>{heritage.mapTitle}</h3>
+              <p className={styles.overviewText}>{heritage.mapText}</p>
+              <p className={styles.prompt}>{heritage.mapPrompt}</p>
             </div>
           )}
         </div>
@@ -145,7 +146,7 @@ export default function HeritageMap() {
               {zones.map((z, i) => {
                 const isActive = activeId === z.id;
                 const dim = activeId !== null && !isActive;
-                const m = monumentById.get(z.id);
+                const m = byZone.get(z.id);
                 return (
                   <path
                     key={z.id}

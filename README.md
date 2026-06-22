@@ -48,11 +48,65 @@ npm run dev      # Vite dev server → http://localhost:5173
 | `npm run dev` | Start the Vite dev server with HMR. |
 | `npm run build` | Type-check (`tsc -b`) then build to `dist/`. |
 | `npm run preview` | Serve the production `dist/` build locally. |
+| `npm run test:repo` | Run the `ContentRepository` interface contract test. |
 
 > ⚠️ **Build gotcha — stop the dev server first.** `vite build` will *hang* at
 > "transforming" (0% CPU) if `npm run dev` is running at the same time — two Vite
 > processes deadlock on the esbuild service / `.vite` cache. Kill the dev server
 > (`pkill -f vite`) before `npm run build`. A clean build finishes in ~1s.
+
+## Content layer (static — no backend)
+
+All content goes through one interface,
+[`ContentRepository`](src/content/ContentRepository.ts), backed by
+[`LocalContentRepository`](src/content/LocalContentRepository.ts): the baked-in code
+defaults plus any edits saved in the browser (localStorage). There is **no backend
+and no database**.
+
+- **Defaults in code**: [`src/content/seedData.ts`](src/content/seedData.ts) holds every
+  editable string/figure/image-reference as pure data;
+  [`published.json`](src/content/published.json) (empty by default) overrides it with
+  content exported from `/admin`; [`seed.ts`](src/content/seed.ts) resolves image
+  filenames to bundled URLs. Photos are files in [`src/assets/`](src/assets/).
+- **Editing → publishing**: `/admin` edits save in *your* browser; **Export** downloads
+  `published.json`, which you commit and redeploy to publish for everyone — see
+  **[docs/EDITING.md](docs/EDITING.md)**.
+- **Not editable / stays in code**: the map geometry (`src/sections/mapData*`), layout,
+  design system, motion. Projects reference a zone via `zoneId`.
+
+### Admin area (`/admin`)
+
+A separate SPA at **`/admin`** ([`src/admin/`](src/admin/)) — lazily loaded, so
+react-router stays out of the public bundle. It edits content **in the browser**
+(localStorage); publishing is via Export + redeploy (see [docs/EDITING.md](docs/EDITING.md)).
+
+- **Login**: a **code-level soft gate** ([`staticAuth.ts`](src/admin/staticAuth.ts)) —
+  `qqsuda@admin` / `qqsuad1234` (password stored as a SHA-256 hash, never plaintext).
+  Not server-enforced; it keeps casual visitors out of the editor. Signed-out users are
+  sent to the login screen.
+- **Dashboard**: lists the editable areas + a **Publishing** panel (Export / Import /
+  Revert). Sign out + "View site" in the bar.
+- **Projects manager** (`/admin/projects`): searchable list, drag- or keyboard-reorder,
+  add/edit/delete with confirm. The editor has status/type/zone dropdowns, an image
+  picker (from `src/assets`), before/after, blurb + body, a live preview, autosave drafts.
+- **Section editors** (`/admin/sections/:key`): labelled forms for every section — Hero,
+  Stats, About, Heritage, Tourist, Properties, Contact, Social, Partners, Footer — with
+  helper text, character guidance, and repeatable rows. Shared toolkit:
+  [`useSectionEditor`](src/admin/lib/useSectionEditor.ts) +
+  [`fields.tsx`](src/admin/components/fields.tsx) +
+  [`SectionEditorShell`](src/admin/components/SectionEditorShell.tsx).
+- Reaching `/admin` needs the server's **SPA fallback** (unknown routes → `index.html`);
+  `vite dev`/`preview` already do this.
+
+### Deployment & security
+
+- **[docs/EDITING.md](docs/EDITING.md)** — how to log in, edit text/photos, and publish
+  (Export → commit `published.json` → redeploy).
+- **[docs/DEPLOY.md](docs/DEPLOY.md)** — static hosting: HTTPS, SPA-fallback configs
+  (nginx / Apache / Netlify / Vercel), the **CSP** (baked into `index.html` + recommended
+  as a header), and a go-live checklist.
+- **[docs/SECURITY_QA.md](docs/SECURITY_QA.md)** — security model (no backend / no data
+  store; the login is a soft gate), a11y, and the data-layer contract (`npm run test:repo`).
 
 ## Project structure
 
@@ -70,11 +124,20 @@ src/
 │   ├── common/              # Reusable primitives: Button, SectionHeading, ImagePlate,
 │   │                        #   StatCounter, Tag
 │   └── ornament/            # Custom SVG motifs: ArchMask, Dome, Jali, Merlons
-├── data/                    # All copy & figures: monuments, projects, stats, nav
+├── content/                 # Content layer (the ContentRepository interface)
+│   ├── ContentRepository.ts # The single data-layer interface
+│   ├── LocalContentRepository.ts  # localStorage + code defaults (the static backend)
+│   ├── seedData.ts          # Pure default content (image refs = filenames)
+│   ├── published.json       # Exported live-content override (empty by default)
+│   ├── seed.ts / assets.ts / resolve.ts  # Resolve filenames ⇄ bundled URLs
+│   ├── ContentContext.tsx   # Provider + useSiteContent / useProjects hooks
+│   └── types.ts, helpers.ts
+├── data/                    # nav.ts (structural left-rail nav — not editable content)
 ├── lib/                     # gsap, lenis, motion (reduced-motion), useReveal, useScrollSpy, useTilt
 ├── styles/                  # fonts.css, tokens.css (design tokens), global.css
 └── assets/                  # Images — imported by EXACT on-disk filename
 
+scripts/repo-contract.ts     # ContentRepository interface contract test (npm run test:repo)
 public/logo.png              # Favicon (served from web root)
 index.html                   # Single HTML shell; Google Fonts preconnect + stylesheet
 ```

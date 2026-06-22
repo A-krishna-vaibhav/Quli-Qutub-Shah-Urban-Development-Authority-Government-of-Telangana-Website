@@ -1,7 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { initLenis } from './lib/lenis';
 import { gsap, ScrollTrigger } from './lib/gsap';
+
+import { ContentProvider } from './content';
+import { createLocalContentRepository } from './content/LocalContentRepository';
 
 import ArchMask from './components/ornament/ArchMask';
 import TopBar from './components/layout/TopBar';
@@ -18,6 +21,11 @@ import Properties from './sections/Properties';
 import Contact from './sections/Contact';
 
 export default function App() {
+  // Static site: content comes from the localStorage-backed repository, seeded from
+  // the baked-in defaults (the code / published.json). Any edits made in /admin on
+  // THIS browser show here too; other visitors see the committed content.
+  const [repository] = useState(createLocalContentRepository);
+
   // Smooth scroll, driven off GSAP's ticker so Lenis and ScrollTrigger share one
   // clock (Design Plan §3.6).
   useEffect(() => {
@@ -38,7 +46,7 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <ContentProvider repository={repository}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -58,6 +66,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </>
+    </ContentProvider>
   );
 }

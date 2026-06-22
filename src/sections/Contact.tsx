@@ -1,23 +1,14 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 
 import SectionHeading from '../components/common/SectionHeading';
+import { useSiteContent } from '../content';
 import { useReveal } from '../lib/useReveal';
 import styles from './Contact.module.css';
 
-// VERIFY: placeholder inbox — replace with the Authority's real address before publishing.
-const EMAIL = 'heritage@qqsuda.telangana.gov.in';
-
-const departments = [
-  { label: 'GHMC', href: 'https://www.ghmc.gov.in' },
-  { label: 'HMDA', href: 'https://www.hmda.gov.in' },
-  { label: 'MA&UD', href: '#' },
-];
-
-const social = ['Facebook', 'Instagram', 'X', 'YouTube'];
-
 export default function Contact() {
+  const { contact, social } = useSiteContent();
   const root = useRef<HTMLElement>(null);
   useReveal(root, { start: 'top 75%', stagger: 0.08 });
 
@@ -29,7 +20,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`,
     );
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -38,17 +29,18 @@ export default function Contact() {
         <header className={styles.head}>
           <div data-reveal>
             <SectionHeading
-              eyebrow="Contact"
+              eyebrow={contact.eyebrow}
               title={
                 <>
-                  Start a <em>conversation</em>.
+                  {contact.title.pre}
+                  <em>{contact.title.em}</em>
+                  {contact.title.post}
                 </>
               }
             />
           </div>
           <p className={styles.intro} data-reveal>
-            For enquiries on conservation, partnerships or visiting the monuments, write
-            to the Heritage and Urban Renewal Team.
+            {contact.intro}
           </p>
         </header>
 
@@ -89,24 +81,23 @@ export default function Contact() {
                 Office
               </h3>
               <address className={styles.address}>
-                Heritage and Urban Renewal Team, NIUM
-                <br />
-                3rd Floor, ENC (PH) Building, MA&amp;UD Campus
-                <br />
-                Opp. PTI Building, AC Guards, Masab Tank
-                <br />
-                Hyderabad – 500004
+                {contact.addressLines.map((line, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <br />}
+                    {line}
+                  </Fragment>
+                ))}
               </address>
             </div>
 
             <div className={styles.mapFrame}>
               <iframe
                 className={styles.map}
-                title="Approximate office location — AC Guards, Masab Tank"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=78.448%2C17.394%2C78.470%2C17.411&layer=mapnik&marker=17.4025%2C78.459"
+                title={contact.mapTitle}
+                src={contact.mapEmbedUrl}
                 loading="lazy"
               />
-              <span className={styles.mapNote}>Approximate location · AC Guards, Masab Tank</span>
+              <span className={styles.mapNote}>{contact.mapNote}</span>
             </div>
 
             <div className={styles.connect}>
@@ -115,7 +106,7 @@ export default function Contact() {
                 <div className={styles.connectGroup}>
                   <span className={styles.connectLabel}>Departments</span>
                   <ul className={styles.chipList}>
-                    {departments.map((d) => {
+                    {contact.departments.map((d) => {
                       const ext = d.href !== '#';
                       return (
                         <li key={d.label}>
@@ -138,16 +129,16 @@ export default function Contact() {
                 <div className={styles.connectGroup}>
                   <span className={styles.connectLabel}>Follow</span>
                   <ul className={styles.chipList}>
-                    {social.map((s) => (
-                      <li key={s}>
+                    {social.items.map((s) => (
+                      <li key={s.label}>
                         <a
                           className={styles.chip}
-                          href="#"
-                          aria-label={`${s} (coming soon)`}
+                          href={s.href}
+                          aria-label={`${s.label} (coming soon)`}
                           title="Coming soon"
                           onClick={(e) => e.preventDefault()}
                         >
-                          {s}
+                          {s.label}
                         </a>
                       </li>
                     ))}

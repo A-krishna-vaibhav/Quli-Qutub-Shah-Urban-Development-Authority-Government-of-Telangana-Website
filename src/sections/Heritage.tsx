@@ -3,11 +3,13 @@ import type { MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 import HeritageMap from './HeritageMap';
+import { useSiteContent } from '../content';
 import { useReveal } from '../lib/useReveal';
 import { scrollToId } from '../lib/lenis';
 import styles from './Heritage.module.css';
 
 export default function Heritage() {
+  const { heritage } = useSiteContent();
   const root = useRef<HTMLElement>(null);
   useReveal(root, { start: 'top 72%', stagger: 0.09 });
 
@@ -23,16 +25,16 @@ export default function Heritage() {
           <div className={styles.lead}>
             <span className={styles.eyebrow} data-reveal>
               <span className={styles.eyebrowRule} aria-hidden="true" />
-              Heritage of Hyderabad
+              {heritage.eyebrow}
             </span>
             <h2 className={styles.title} data-reveal>
-              A city built in <em>stone &amp; water</em>.
+              {heritage.title.pre}
+              <em>{heritage.title.em}</em>
+              {heritage.title.post}
             </h2>
           </div>
           <p className={styles.intro} data-reveal>
-            Four and a half centuries of building line the Musi and climb the Golconda
-            heights — gateways and palaces, mosques and markets. Explore ten of the
-            landmarks the Authority is conserving, district by district.
+            {heritage.intro}
           </p>
         </header>
 
@@ -41,7 +43,7 @@ export default function Heritage() {
         </div>
 
         <a className={styles.browse} href="#projects" onClick={browse} data-reveal>
-          Browse all structures
+          {heritage.browseLabel}
           <ArrowRight size={16} />
         </a>
       </div>
