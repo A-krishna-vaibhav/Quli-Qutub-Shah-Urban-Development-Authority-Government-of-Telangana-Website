@@ -53,8 +53,13 @@
 }
 
 .logo {
-  width: 52px;
-  height: auto;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+  /* The seal sits on white; a circular crop reads as an official disc on the
+     dark footer rather than a white square. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-dark) 22%, transparent);
 }
 
 .wordmark {

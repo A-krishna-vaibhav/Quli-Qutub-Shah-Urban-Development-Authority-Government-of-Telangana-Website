@@ -46,7 +46,9 @@
 
 .logo {
   width: clamp(46px, 4vw, 58px);
-  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .wordmark {
